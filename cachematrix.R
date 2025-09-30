@@ -1,0 +1,69 @@
+## Matrix inversion is usually a costly computation and there may be some 
+## benefit to caching the inverse of a matrix rather than computing it 
+## repeatedly (there are also alternatives to matrix inversion that we will 
+## not discuss here). Your assignment is to write a pair of functions that 
+## cache the inverse of a matrix.
+##
+## Write the following functions:
+##   makeCacheMatrix: This function creates a special "matrix" object that can
+##   cache its inverse.
+##
+##  cacheSolve: This function computes the inverse of the special "matrix" 
+##  returned by makeCacheMatrix above. If the inverse has already been 
+##  calculated (and the matrix has not changed), then cacheSolve should 
+##  retrieve the inverse from the cache.
+
+##  Computing the inverse of a square matrix can be done with the solve 
+##  function in R. For example, if X is a square invertible matrix, then 
+##  solve(X) returns its inverse.
+##  For this assignment, assume that the matrix supplied is always invertible.
+
+## makeCacheMatrix: set and get the value of the matrix, 
+##                  set and get the value of the inverse
+##                  no computation in this function
+
+makeCacheMatrix <- function(x = matrix()) {
+  inv <- NULL
+##  <<- is a global operator. The assignment is valid within the function 
+##  and in the working directory
+  
+## set the value of the matrix
+  set <- function(y) {
+       x  <<-y
+      inv <<- NULL
+      }
+## get the value of the matrix
+  get <- function() x
+## set the value of the inverse  
+  setinv <- function(inverse)  inv <<- inverse
+## get the value of the inverse
+    getinv <- function() inv
+    }
+return(list(set=set,get=Get,getinverse=getinv,setinverse=setinv))
+}
+
+## cacheSolve: return a matrix inv.x that is the inverse of x and cache y
+## cacheSolve is based on the function makeVector of the course
+
+cacheSolve <- function(x=matrix()) {
+  ## inv.x is the matric inverse of x
+  inv.x <- NULL
+  ## Set the value of the matrix  
+  set <- function(y){
+    x <<- y
+    inv.x <<- NULL
+                    }
+  ## get the value of the matrix
+  get <- function() x
+  ## Set the value of the inverse 
+  setinv <- function(inverse) {
+    inv.x<<- inverse
+                              }
+  ## get the value of the inverse
+  getinv <- function() inv.x
+  ## return a list
+  return(list(
+    set=set,get,get,getinverse=getinv,setinverse=setinv))
+}
+
+  
